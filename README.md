@@ -20,16 +20,12 @@ OpenCellID 是全球众包的基站数据库，中国数据没有国外全，但
 - 制式筛选：5G / 4G / 3G / 2G / 全部，默认 4G
 - 搜索半径：500m / 1km / 2km / 5km，打开 App 默认 500m
 - 底部显示「当前基站」：手机现在连的基站（需要定位 + 电话权限）
-- 没有 Demo 模式，没有假数据；没填 OpenCellID Key 会提示「请先在设置 Key 里填 OpenCellID Key」
-- 低可信基站也显示，卡片上不显示任何可信度文字
 - 支持手动输入经纬度
 
 ## 准备工作
 
 1. 去 https://opencellid.org 注册，免费拿一个 API Key（登录是邮箱链接，无密码，Key 在 Dashboard → Access Tokens）
 2. 在 App 里点「设置 Key」，填入 OpenCellID Key；国内地址解析可选填腾讯地图 / 高德 Key
-3. 用 Android Studio 打开本项目，SDK 34，Kotlin + Compose，点 Run；或用命令行：`./gradlew assembleDebug`
-
 Key 只存在你手机本地，不会写进代码和仓库。
 
 ## 权限
@@ -70,9 +66,6 @@ app/build.gradle.kts
 - **能看到信号强度吗？**
   搜出来的基站是数据库里的历史位置，没有实时信号。
   只有底部「当前基站」，用 `TelephonyManager.getAllCellInfo()` 读的，才有实时信号 dBm。
-
-- **要挂 VPN 吗？**
-  国内地址解析用高德/腾讯不用 VPN；OpenCellID 是国外服务器，在国内有时连不上或很慢，挂 VPN 能连上，但 VPN 的 IP 有时也会被拉黑报 403。
 
 ## 安全说明
 
