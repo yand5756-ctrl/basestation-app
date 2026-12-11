@@ -1,0 +1,1 @@
+40 ae80aa6682fedce68da74048594e1d4a9796ed2a270dc2568a459eb8206859c1 https://raw.githubusercontent.com/yand5756-ctrl/basestation-app/main/update/basestation.apk
